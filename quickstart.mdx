@@ -1,80 +1,157 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quickstart
+description: Get started with AdRecon in minutes - from sign-in to saving your first winning ad
 ---
 
-## Get started in three steps
+## Get started with AdRecon
 
-Get your documentation site running locally and make your first customization.
+This guide will walk you through signing in, exploring the ad feed, saving ads, and creating your first project.
 
-### Step 1: Set up your local environment
+<Steps>
+  <Step title="Sign in to AdRecon">
+    AdRecon uses secure authentication via **Magic Link** or **Google OAuth**.
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    <Tabs>
+      <Tab title="Magic Link">
+        1. Navigate to your AdRecon instance
+        2. Enter your email address
+        3. Click **Sign in with Magic Link**
+        4. Check your inbox for the authentication email
+        5. Click the link in the email to sign in
 
-### Step 2: Deploy your changes
+        <Note>
+          Magic links expire after 60 minutes and can only be used once. If you don't see the email, check your spam folder.
+        </Note>
+      </Tab>
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+      <Tab title="Google OAuth">
+        1. Navigate to your AdRecon instance
+        2. Click **Sign in with Google**
+        3. Select your Google account
+        4. Authorize AdRecon to access your basic profile information
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+        <Warning>
+          New Google sign-ups require a valid Fanbasis purchase or admin provisioning. Existing users can sign in freely.
+        </Warning>
+      </Tab>
+    </Tabs>
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    After successful authentication, you'll be redirected to the main dashboard at `/app`.
+  </Step>
 
-### Step 3: Go live
+  <Step title="Explore the ad feed">
+    The dashboard displays a live feed of active ad creatives from ClickBank, Digistore24, BuyGoods, and MaxWeb.
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    **View options:**
+    - **All Ads** - Browse the full database of 100k+ tracked creatives
+    - **Saved Ads** - View ads you've bookmarked
+    - **Project** - Filter by a specific project folder
+
+    **Display modes:**
+    - **Table view** - Compact rows with key metrics
+    - **Grid view** - Visual gallery of creative images
+
+    Click any ad card to open the **Ad Modal** with full details including:
+    - Creative image and ad copy
+    - Offer name and advertiser
+    - Landing page URL
+    - Performance metrics (days running, first/last seen)
+    - Network and niche classification
+  </Step>
+
+  <Step title="Save your first ad">
+    Found a winning creative? Save it for later reference.
+
+    **Quick save from feed:**
+    1. Click the **bookmark icon** on any ad card
+    2. The ad is instantly added to your Saved Ads collection
+
+    **Save from Ad Modal:**
+    1. Click an ad to open the detail modal
+    2. Click **Save Ad** in the modal header
+    3. Optionally assign the ad to one or more projects
+    4. Click **Save** to confirm
+
+    <Tip>
+      Use the **undo** link (appears for 5 seconds after saving) to quickly reverse the action if saved by mistake.
+    </Tip>
+
+    View all your saved ads by selecting **Saved Ads** from the feed scope dropdown.
+  </Step>
+
+  <Step title="Create a project">
+    Organize your saved ads into project folders for different campaigns, clients, or niches.
+
+    1. Click **Projects** in the top navigation
+    2. Click **Create Project**
+    3. Enter a project name (e.g., "Health Supplements Q1")
+    4. Click **Create**
+
+    **Add ads to a project:**
+    - From the **Save Ad Modal**, check the project boxes when saving
+    - From the **Saved Ads** feed, click **Edit Projects** on any ad card
+    - Ads can belong to multiple projects simultaneously
+
+    <Info>
+      Project names are case-insensitive and must be unique across your account.
+    </Info>
+  </Step>
+
+  <Step title="Capture a landing page">
+    Use the **Page Ripper** to download a self-contained copy of any ad's landing page.
+
+    1. Open an ad in the Ad Modal
+    2. Click **Rip Landing Page** in the Capture panel
+    3. Wait for the headless browser to capture the page (10-60 seconds)
+    4. Download the ZIP file when capture completes
+
+    The ZIP archive includes:
+    - `page.html` - Self-contained SingleFile HTML
+    - `assets/` - All images, CSS, JS, fonts, and media
+
+    <Warning>
+      Page Ripper cannot capture Meta platform URLs (Facebook, Instagram, Threads) due to platform restrictions. Rate limit: 10 captures per 15 minutes.
+    </Warning>
+  </Step>
+</Steps>
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Learn about filters" icon="sliders" href="/features/filters">
+    Discover advanced filtering by niche, network, status, and performance
+  </Card>
+  <Card title="Manage projects" icon="folder" href="/features/projects">
+    Organize your saved ads into project folders
+  </Card>
+  <Card title="Admin dashboard" icon="shield" href="/user-management/admin-dashboard">
+    Manage users, roles, and platform settings (admin only)
+  </Card>
+  <Card title="API reference" icon="code" href="/api/overview">
+    Explore the serverless API endpoints
+  </Card>
 </CardGroup>
 
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+## Common workflows
+
+### Research competitive creatives
+1. Filter by **Niche** (e.g., Health) and **Network** (e.g., ClickBank)
+2. Sort by **Days Running** to find proven winners
+3. Open the **Ad Modal** to analyze ad copy and landing pages
+4. Save interesting creatives to a research project
+
+### Build a swipe file
+1. Create projects for different verticals or clients
+2. Browse the feed and save strong creatives
+3. Assign saved ads to relevant projects
+4. Capture landing pages for offline reference
+
+### Monitor competitor activity
+1. Use the **Search** filter to find ads by offer name or advertiser
+2. Check **Last Seen** dates to track active campaigns
+3. Save competitor ads to a monitoring project
+4. Set up regular check-ins to spot new creatives
+
+<Info>
+  Need help? Check the [Core Features](/features/ad-feed) documentation or contact your admin for support.
+</Info>

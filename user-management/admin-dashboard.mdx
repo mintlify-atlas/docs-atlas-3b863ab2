@@ -328,6 +328,38 @@ Admins can control which ads are shown in the "All Ads" tab:
 - **SpyHero Imported**: Only ads imported from SpyHero
 - **Legacy Only**: Hide SpyHero imported ads
 
+### Ad Scraper Panel
+
+The **Ad Scraper** panel lets admins trigger Facebook Ad Library scraping runs via Apify. This populates the database with fresh ad creatives.
+
+<Steps>
+  <Step title="Select target count">
+    Choose how many ads to scrape: **1,000**, **2,500**, or **5,000** ads
+  </Step>
+  <Step title="Start scrape">
+    Click **Start Scrape** to launch an Apify actor run with curated search queries across niches (Health, Wealth, BizOp, Relationships, Survival)
+  </Step>
+  <Step title="Monitor progress">
+    The terminal-style interface shows real-time progress:
+    - **Scraping phase**: Apify actor status updates
+    - **Ingesting phase**: Processing and inserting ads into the database
+    - **Stats**: Displays deduplication metrics (skipped duplicates, non-English ads, malformed entries, final insert count)
+  </Step>
+</Steps>
+
+**Ingestion filtering** (`api/admin/scrape.js:41-52`):
+
+The scraper automatically filters out:
+- Duplicate ad content
+- Non-English ads (language detection)
+- Ads without advertiser information
+- Ads without media assets
+- Malformed ad data
+
+<Note>
+  Scrape runs are admin-only operations that directly modify the `apify_ads_raw` table. The Apify token and actor ID are configured via environment variables (`APIFY_TOKEN`, `ACTOR_ID`).
+</Note>
+
 ## Refresh and Sync
 
 Click the **Refresh** button in the header to reload user data, stats, and pagination state. The sync indicator shows **Synced** when data is current and **Refreshing** during updates.
